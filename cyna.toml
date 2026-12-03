@@ -1,7 +1,7 @@
 name = "neiv"
 version = "0.1.3"
 src = "src"
-type = "lib"
+type = "staticlib"
 
 [build]
 target = "native"

@@ -89,7 +89,9 @@ pub fn read(callback: c fn(*c_char, c_int): c_int, capacity: c_int): ?string {
         unchecked { bytes.push(*((raw as! *u8) + index)); }
         index = index + 1;
     }
-    return string.from(bytes.view());
+    return string.from(bytes.view()) catch (code) {
+        return none;
+    };
 }
 
 pub fn with_c_string(text: string, callback: c fn(*const c_char): c_int): bool {
