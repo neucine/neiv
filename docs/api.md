@@ -20,7 +20,7 @@ not published yet, so these instructions assume a Neiv source checkout. Commands
 | `build [directory]` | Generate bindings, compile Cyna and Weiv, link the macOS host, and package `build/NeivApp.app`. |
 | `run [directory]` | Build and open a new app instance. |
 
-The build currently requires macOS, Cyna 0.6.1, Node 22, Xcode Command Line
+The build currently requires macOS, Cyna 0.7.0, Node 22, Xcode Command Line
 Tools, and the package-provided `weivjs` dependency. The source examples link to
 `packages/neiv` in this checkout.
 

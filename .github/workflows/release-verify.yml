@@ -52,7 +52,7 @@ jobs:
         env:
           CYNA_INSTALL_ROOT: ${{ runner.temp }}/cyna
         run: |
-          sh -c 'curl -fsSL https://cyna.dev/install.sh | sh -s -- 0.6.1 aarch64-apple-darwin'
+          sh -c 'curl -fsSL https://cyna.dev/install.sh | sh -s -- 0.7.0 aarch64-apple-darwin'
           echo "$CYNA_INSTALL_ROOT/current/bin" >> "$GITHUB_PATH"
       - name: Full input preflight
         env:
