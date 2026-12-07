@@ -26,7 +26,7 @@ jobs:
           node --check packages/neiv/scripts/install-frontend.mjs
       - name: Build frontend package for tooling tests
         run: |
-          npm ci --prefix packages/neiv --ignore-scripts --no-audit --no-fund
+          npm install --prefix packages/neiv --package-lock=false --ignore-scripts --no-audit --no-fund
           node packages/neiv/scripts/build-frontend.mjs
       - name: Run source tooling tests
         run: |
