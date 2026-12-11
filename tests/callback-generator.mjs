@@ -30,7 +30,7 @@ try {
   );
   assert.match(
     typed,
-    /provider\.decode\(bytes as! \*const u8, length as usize, output as! \*u8, width as! \*u32\) as c_int/,
+    /provider\.decode\(bytes as~ \*const u8, length as usize, output as~ \*u8, width as~ \*u32\) as c_int/,
   );
   assert.equal(run("--check", root).status, 0);
   writeFileSync(
@@ -43,11 +43,11 @@ try {
     buffers,
     /input_ptr: \*const c_uchar, input_len: c_size_t, output_ptr: \*c_uchar, output_len: c_size_t/,
   );
-  assert.match(buffers, /if \(input_ptr as! usize\) == 0 \{\n        return 1;\n    \}/);
-  assert.match(buffers, /if \(output_ptr as! usize\) == 0 \{\n        return 1;\n    \}/);
+  assert.match(buffers, /if \(input_ptr as~ usize\) == 0 \{\n        return 1;\n    \}/);
+  assert.match(buffers, /if \(output_ptr as~ usize\) == 0 \{\n        return 1;\n    \}/);
   assert.match(
     buffers,
-    /const input: native_buffer\.ReadBuffer = \{\n        pointer: input_ptr as! \*const u8,\n        length: input_len as usize\n    \};/,
+    /const input: native_buffer\.ReadBuffer = \{\n        pointer: input_ptr as~ \*const u8,\n        length: input_len as usize\n    \};/,
   );
   assert.match(buffers, /provider\.decode\(input, output\) as c_int/);
   assert.equal(run("--check", root).status, 0);

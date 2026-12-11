@@ -92,11 +92,11 @@ fn encode_nodes(nodes: []const Node): json.Value {
 // Register a native menu tree during neiv_app_configure.
 pub fn set_application(nodes: []const Node): bool {
     const value = encode_nodes(nodes);
-    return with_c_string(json.encode(&value), host_set_application);
+    return with_c_string(json.stringify(&value), host_set_application);
 }
 pub fn register_context(id: c_str, nodes: []const Node): bool {
     const value = encode_nodes(nodes);
-    return with_c_string_and_id(id, json.encode(&value), host_register_context);
+    return with_c_string_and_id(id, json.stringify(&value), host_register_context);
 }
 pub fn set_state(action_id: c_str, enabled: bool, checked: bool, visible: bool): bool {
     var e: c_int = 0;

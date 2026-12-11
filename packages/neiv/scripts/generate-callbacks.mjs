@@ -22,7 +22,7 @@ const abiTypes = {
 };
 const abiType = type => abiTypes[type] || type;
 const castArgument = ({ name, type }) =>
-  abiType(type) === type ? name : `${name} ${type.startsWith("*") ? "as!" : "as"} ${type}`;
+  abiType(type) === type ? name : `${name} ${type.startsWith("*") ? "as~" : "as"} ${type}`;
 const bufferType = type => type === "native_buffer.ReadBuffer" || type === "native_buffer.WriteBuffer";
 const abiParameters = ({ name, type }) =>
   bufferType(type)
@@ -34,7 +34,7 @@ const abiParameters = ({ name, type }) =>
 const appArgument = arg => (bufferType(arg.type) ? arg.name : castArgument(arg));
 const bufferBinding = arg => [
   `    const ${arg.name}: ${arg.type} = {`,
-  `        pointer: ${arg.name}_ptr as! ${arg.type.endsWith("ReadBuffer") ? "*const u8" : "*u8"},`,
+  `        pointer: ${arg.name}_ptr as~ ${arg.type.endsWith("ReadBuffer") ? "*const u8" : "*u8"},`,
   `        length: ${arg.name}_len as usize`,
   "    };",
 ];
@@ -107,7 +107,7 @@ for (const item of callbacks) {
     `export c("${item.symbol}") fn neiv_callback_${item.name}(${item.args.flatMap(abiParameters).join(", ")}): ${abiType(item.result)} {`,
   );
   for (const arg of item.args.filter(arg => bufferType(arg.type))) {
-    lines.push(`    if (${arg.name}_ptr as! usize) == 0 {`, "        return 1;", "    }");
+    lines.push(`    if (${arg.name}_ptr as~ usize) == 0 {`, "        return 1;", "    }");
   }
   for (const arg of item.args.filter(arg => bufferType(arg.type))) lines.push(...bufferBinding(arg));
   const args = item.args.map(appArgument).join(", ");
